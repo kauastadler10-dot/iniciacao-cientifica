@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guilherme | Iniciacao Cientifica</title>
+  <meta name="description" content="Site de apresentacao de Guilherme para candidatura na Iniciacao Cientifica - 2B Ano Desenvolvimento de Sistemas" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            background: 'hsl(213 32% 10%)',
+            foreground: 'hsl(210 20% 80%)',
+            card: 'hsl(213 30% 13%)',
+            'card-foreground': 'hsl(210 20% 85%)',
+            primary: 'hsl(166 72% 50%)',
+            'primary-foreground': 'hsl(213 32% 10%)',
+            secondary: 'hsl(213 25% 18%)',
+            'secondary-foreground': 'hsl(210 20% 85%)',
+            muted: 'hsl(213 25% 16%)',
+            'muted-foreground': 'hsl(210 15% 55%)',
+            accent: 'hsl(166 72% 50%)',
+            'accent-foreground': 'hsl(213 32% 10%)',
+            border: 'hsl(213 20% 20%)',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: hsl(213 32% 10%);
+      color: hsl(210 20% 80%);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(3rem);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nav-scrolled {
+      background-color: hsla(213, 32%, 10%, 0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 15px -3px hsla(213, 32%, 10%, 0.2);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ========== NAVIGATION ========== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#inicio" class="font-mono text-primary font-bold text-lg">G.</a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="#inicio" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1"></span>Inicio</a></li>
+        <li><a href="#motivacao" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">01.</span>Motivacao</a></li>
+        <li><a href="#sobre" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">02.</span>Rotina</a></li>
+        <li><a href="#qualidades" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">03.</span>Autoavaliacao</a></li>
+        <li><a href="#desafios" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">04.</span>LidarcomErros</a></li>
+        <li><a href="#projetos" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">05.</span>Curiosidade</a></li>
+        <li><a href="#interesses" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">06.</span>Interesses</a></li><li><a href="#interesses" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">06.</span>Interesses</a></li>
+        <li><a href="#interesses" class="text-sm text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-1">07.</span>ProximoPasso</a></li>
+      </ul>
+
+
+      <!-- Mobile Toggle -->
+      <button id="menu-toggle" type="button" class="md:hidden text-primary" aria-label="Abrir menu">
+        <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-background/95 backdrop-blur-md border-t border-border">
+      <ul class="flex flex-col items-center gap-6 py-8">
+        <li><a href="#inicio" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">01.</span>Inicio</a></li>
+        <li><a href="#motivacao" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">02.</span>Motivacao</a></li>
+        <li><a href="#sobre" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">03.</span>Sobre Mim</a></li>
+        <li><a href="#qualidades" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">04.</span>Qualidades</a></li>
+        <li><a href="#desafios" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">05.</span>Desafios</a></li>
+        <li><a href="#projetos" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">06.</span>Projetos</a></li>
+        <li><a href="#interesses" class="mobile-link text-foreground hover:text-primary transition-colors"><span class="font-mono text-primary text-xs mr-2">07.</span>Interesses</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section id="inicio" class="min-h-screen flex items-center py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div id="hero-content" class="fade-up">
+        <p class="font-mono text-primary mb-4 text-sm tracking-wide">Ola, meu nome e</p>
+        <h1 class="text-5xl md:text-7xl font-bold text-card-foreground mb-4" style="text-wrap: balance;">Guilherme Stadler.</h1>
+        <h2 class="text-3xl md:text-5xl font-bold text-muted-foreground mb-8" style="text-wrap: balance;">Futuro Desenvolvedor de Sistemas.</h2>
+        <p class="text-foreground max-w-xl text-lg leading-relaxed mb-10">
+          Estudante do 2B Ano de Desenvolvimento de Sistemas, apaixonado por programacao e por criar solucoes tecnologicas que impactam a vida das pessoas. Candidato a Iniciacao Cientifica na area de Tecnologia.
+        </p>
+        <a href="#motivacao" class="inline-block border border-primary text-primary px-8 py-4 rounded font-mono text-sm hover:bg-primary/10 transition-colors">
+          Conheca minha historia  
+        </a>
+       <div>
+      <div>  
+     <section>         
+
+  <!-- ========== 02. MOTIVACAO ========== -->
+  <section id="motivacao" class="py-24 px-6 fade-up">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="font-mono text-primary text-lg">01.</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-card-foreground whitespace-nowrap">Motivacao</h2>
+        <div class="h-px bg-border flex-1 ml-4"></div>
+      </div>
+      <div class="text-foreground leading-relaxed text-lg space-y-5">
+        <p>Desejo ingressar na Iniciacao Cientifica na area de Tecnologia porque acredito que a programacao tem o poder de transformar realidades. Meu objetivo e desenvolver solucoes computacionais que resolvam problemas reais enfrentados pelas pessoas no dia a dia.</p>
+        <p>A Iniciacao Cientifica representa para mim a oportunidade de unir a teoria aprendida em sala de aula com a pratica do desenvolvimento de software, aprofundando meus conhecimentos em pesquisa e metodologia cientifica enquanto contribuo para projetos que geram impacto social.</p>
+        <p>Estou motivado a explorar como a tecnologia pode ser aplicada de forma criativa e eficiente para simplificar processos, melhorar a acessibilidade e resolver desafios que afetam comunidades inteiras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 03. ROTINA E INTERESSES ========== -->
+  <section id="sobre" class="py-24 px-6 fade-up">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="font-mono text-primary text-lg">02.</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-card-foreground whitespace-nowrap">Rotina e Interesses</h2>
+        <div class="h-px bg-border flex-1 ml-4"></div>
+      </div>
+      <div class="text-foreground leading-relaxed text-lg space-y-5">
+        <p>Minha rotina e equilibrada entre estudo, exercicio fisico e lazer. Dedico grande parte do meu tempo ao aprendizado de programacao, seja assistindo tutoriais, lendo documentacoes ou praticando com projetos pessoais.</p>
+        <p>Alem do mundo da tecnologia, gosto bastante de treinar na academia, o que me ajuda a manter o foco e a disciplina. Tambem sou fa de futebol e acompanho partidas sempre que posso. Esse equilibrio entre atividades fisicas e intelectuais me ajuda a manter uma mente criativa e produtiva.</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+          <div class="flex items-center gap-2"><span class="text-primary text-sm">&#9654;</span><span class="font-mono text-sm text-foreground">Programacao</span></div>
+          <div class="flex items-center gap-2"><span class="text-primary text-sm">&#9654;</span><span class="font-mono text-sm text-foreground">Academia</span></div>
+          <div class="flex items-center gap-2"><span class="text-primary text-sm">&#9654;</span><span class="font-mono text-sm text-foreground">Futebol</span></div>
+          <div class="flex items-center gap-2"><span class="text-primary text-sm">&#9654;</span><span class="font-mono text-sm text-foreground">Aprendizado continuo</span></div>
+          <div class="flex items-center gap-2"><span class="text-primary text-sm">&#9654;</span><span class="font-mono text-sm text-foreground">Projetos pessoais</span></div>
+          <div class="flex items-center gap-2"><span class="text-primary text-sm">&#9654;</span><span class="font-mono text-sm text-foreground">Resolucao de problemas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 04. QUALIDADES ========== -->
+  <section id="qualidades" class="py-24 px-6 fade-up">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="font-mono text-primary text-lg">03.</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-card-foreground whitespace-nowrap">Qualidades Reconhecidas</h2>
+        <div class="h-px bg-border flex-1 ml-4"></div>
+      </div>
+      <div class="text-foreground leading-relaxed text-lg space-y-5">
+        <p>As pessoas ao meu redor costumam elogiar principalmente a minha comunicacao clara e objetiva. Tenho facilidade em explicar ideias complexas de forma simples, o que me ajuda tanto em trabalhos em equipe quanto em apresentacoes.</p>
+        <p>Outra qualidade frequentemente destacada e a minha capacidade de resolver problemas. Quando algo da errado, nao desisto facilmente. Me esforco ao maximo ate encontrar a solucao, demonstrando resiliencia e determinacao que inspiram confianca naqueles que trabalham comigo.</p>
+        <p>Alem disso, sou reconhecido pela minha proatividade e pelo comprometimento com prazos e resultados. Encaro cada desafio como uma oportunidade de crescimento e aprendizado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 05. DESAFIOS ========== -->
+  <section id="desafios" class="py-24 px-6 fade-up">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="font-mono text-primary text-lg">04.</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-card-foreground whitespace-nowrap">Lidar com Erros e Desafios</h2>
+        <div class="h-px bg-border flex-1 ml-4"></div>
+      </div>
+      <div class="text-foreground leading-relaxed text-lg space-y-5">
+        <p>Quando enfrento uma falha ou dificuldade, minha primeira reacao e analisar o problema com calma e tentar entender o que deu errado. Acredito que todo erro e uma oportunidade de aprendizado, e por isso me dedico ao maximo para supera-lo.</p>
+        <p>Se nao consigo resolver sozinho, busco ajuda com colegas, professores ou profissionais que possam oferecer uma perspectiva diferente sobre o problema. Tambem costumo pesquisar em videos, foruns e documentacoes para encontrar solucoes alternativas.</p>
+        <p>Essa abordagem me ensinou que a persistencia aliada a colaboracao e a chave para superar qualquer obstaculo. Cada problema resolvido fortalece minha confianca e amplia meu repertorio tecnico.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 06. CURIOSIDADE E CRIATIVIDADE ========== -->
+  <section id="projetos" class="py-24 px-6 fade-up">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="font-mono text-primary text-lg">05.</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-card-foreground whitespace-nowrap">Curiosidade e Criatividade</h2>
+        <div class="h-px bg-border flex-1 ml-4"></div>
+      </div>
+      <div class="text-foreground leading-relaxed text-lg space-y-5">
+        <p>Uma das experiencias que mais demonstra minha paixao por programacao foi quando criei um site completo para o negocio da minha mae, que vende salgados para festas. O projeto incluiu:</p>
+
+        <!-- Project Cards -->
+        <div class="grid md:grid-cols-2 gap-6 mt-4">
+          <!-- Card 1 -->
+          <div class="group bg-card rounded-lg p-8 hover:-translate-y-1 transition-all duration-300 border border-border hover:border-primary/30">
+            <div class="flex items-center justify-between mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-card-foreground mb-3 group-hover:text-primary transition-colors">Site Salgados para Festas</h3>
+            <p class="text-foreground leading-relaxed mb-6 text-sm">Desenvolvi um site completo com cardapio digital, horario de funcionamento, numero para contato e localizacao do negocio. Uma solucao real para um problema real.</p>
+            <ul class="flex flex-wrap gap-3">
+              <li class="font-mono text-xs text-muted-foreground">HTML</li>
+              <li class="font-mono text-xs text-muted-foreground">CSS</li>
+              <li class="font-mono text-xs text-muted-foreground">Web Design</li>
+              <li class="font-mono text-xs text-muted-foreground">UX</li>
+            </ul>
+          </div>
+          <!-- Card 2 -->
+          <div class="group bg-card rounded-lg p-8 hover:-translate-y-1 transition-all duration-300 border border-border hover:border-primary/30">
+            <div class="flex items-center justify-between mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-card-foreground mb-3 group-hover:text-primary transition-colors">Proximos Projetos</h3>
+            <p class="text-foreground leading-relaxed mb-6 text-sm">Pretendo desenvolver mais solucoes tecnologicas voltadas para pequenos negocios e comunidades locais, aplicando tudo que aprender na Iniciacao Cientifica.</p>
+            <ul class="flex flex-wrap gap-3">
+              <li class="font-mono text-xs text-muted-foreground">Pesquisa</li>
+              <li class="font-mono text-xs text-muted-foreground">Inovacao</li>
+              <li class="font-mono text-xs text-muted-foreground">Impacto Social</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="mt-6">Essa experiencia me mostrou que a programacao vai muito alem de linhas de codigo. E sobre entender as necessidades das pessoas e criar ferramentas que realmente fazem diferenca no dia a dia delas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 07. AREA DE INTERESSE ========== -->
+  <section id="interesses" class="py-24 px-6 fade-up">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="font-mono text-primary text-lg">06.</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-card-foreground whitespace-nowrap">Area de Interesse</h2>
+        <div class="h-px bg-border flex-1 ml-4"></div>
+      </div>
+      <div class="text-foreground leading-relaxed text-lg space-y-5">
+        <p>Minha area de interesse esta firmemente enraizada na tecnologia, com foco especial no desenvolvimento de sistemas e aplicacoes que resolvam problemas cotidianos. Acredito que a programacao e uma das ferramentas mais poderosas da atualidade para gerar transformacao social.</p>
+        <p>Pretendo me aprofundar em areas como desenvolvimento web, banco de dados e experiencia do usuario (UX), sempre com o objetivo de criar solucoes acessiveis e intuitivas. A Iniciacao Cientifica sera fundamental para me guiar nesse caminho, permitindo que eu aplique metodologias de pesquisa ao desenvolvimento de tecnologias inovadoras.</p>
+        <p>Minha visao de futuro e me tornar um profissional capaz de identificar problemas na sociedade e traduzir-los em solucoes digitais eficientes, contribuindo para uma sociedade mais conectada e inclusiva.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 08. CTA ========== -->
+  <section class="py-32 px-6 text-center fade-up">
+    <div class="max-w-2xl mx-auto">
+      <p class="font-mono text-primary mb-4 text-sm">07. Proximo passo</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-card-foreground mb-6" style="text-wrap: balance;">Vamos construir o futuro juntos?</h2>
+      <p class="text-foreground text-lg leading-relaxed mb-10">
+        Estou pronto para contribuir com dedicacao, criatividade e esforco na Iniciacao Cientifica. Se voce busca um aluno comprometido e apaixonado por tecnologia, ficarei feliz em fazer parte deste projeto.
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="py-10 px-6 text-center">
+    <p class="font-mono text-sm text-muted-foreground">Desenvolvido por Guilherme Stadler</p>
+    <p class="font-mono text-xs text-muted-foreground mt-2">Candidatura - Iniciacao Cientifica 2026</p>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      if (isOpen) {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuToggle.setAttribute('aria-label', 'Abrir menu');
+      } else {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        menuToggle.setAttribute('aria-label', 'Fechar menu');
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Scroll animations (IntersectionObserver)
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Trigger hero animation immediately
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('hero-content').classList.add('visible');
+      }, 100);
+    });
+  </script>
+</body>
+</html>
